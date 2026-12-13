@@ -1,0 +1,10 @@
+Brand marks belong to their respective owners and identify the tools discussed in this portfolio.
+Devicon via @iconify-json/devicon (MIT), https://github.com/devicons/devicon
+Python, Microsoft SQL Server, R, Azure, AWS, React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, VS Code, Git, LinkedIn and GitHub.
+SVG Logos via @iconify-json/logos, https://github.com/gilbarbara/logos
+Tableau and Snowflake.
+Lobe Icons via @lobehub/icons-static-svg, https://github.com/lobehub/lobe-icons
+Claude, Codex and OpenAI (ChatGPT).
+Microsoft Fabric via @fabric-msft/svg-icons, https://learn.microsoft.com/fabric/get-started/icons
+Microsoft product artwork for Excel, SharePoint, Power Automate, Power Apps and Power BI via https://github.com/aidevme/microsoft-cloud-product-icons
+Azure SQL Database via https://github.com/benc-uk/icon-collection/blob/master/azure-icons/SQL-Database.svg
