@@ -43,6 +43,13 @@ export function createOrb() {
       depth: 0,
     }
   })
+  // Each particle keeps its own trajectory, including when scrolling reverses.
+  const paths = nodes.map(() => ({
+    delay: random() * 0.22,
+    speed: 0.5 + random() * 1.9,
+    driftX: random() * 2 - 1,
+    driftY: random() * 2 - 1,
+  }))
   const links: number[][] = []
   for (let i = 0; i < 360; i++) {
     const a = nodes[i]
@@ -67,8 +74,11 @@ export function createOrb() {
     p: { x: number; y: number },
     light: boolean,
     quality: number,
+    scatter: number,
   ) {
     c.save()
+    const structure = Math.max(0, 1 - scatter * 2.4) ** 2
+    c.globalAlpha = structure
     c.translate(x + p.x * 13, y + p.y * 10)
     const ink = light ? '#393846' : '#f7f6ff',
       violet = light ? '#585381' : '#b1afff'
@@ -100,6 +110,7 @@ export function createOrb() {
       c.fill()
     }
     function ring(front: boolean) {
+      if (!structure) return
       rings.forEach(([tilt, span, squash, speed], i) => {
         c.save()
         c.rotate(tilt + p.y * 0.1 + 0.04 * Math.sin(t * 0.14 + i))
@@ -109,7 +120,8 @@ export function createOrb() {
         c.ellipse(0, 0, a, b, 0, front ? 0 : Math.PI, front ? Math.PI : tau)
         c.strokeStyle = light ? orbitColors[i] : i % 2 ? violet : ink
         c.lineWidth = light ? 1.35 : i === 0 ? 0.95 : 0.7
-        c.globalAlpha = light ? (front ? 0.68 : 0.32) : front ? 0.42 : 0.19
+        c.globalAlpha =
+          structure * (light ? (front ? 0.68 : 0.32) : front ? 0.42 : 0.19)
         c.stroke()
         const theta = t * speed + i * 2.1 + 0.36
         if (Math.sin(theta) > 0 === front) {
@@ -118,7 +130,7 @@ export function createOrb() {
           const halo = c.createRadialGradient(u, v, 0, u, v, 16)
           halo.addColorStop(0, light ? orbitColors[i] + '77' : '#aaa4ffd9')
           halo.addColorStop(1, '#8b8fc700')
-          c.globalAlpha = 1
+          c.globalAlpha = structure
           c.fillStyle = halo
           c.fillRect(u - 16, v - 16, 32, 32)
           c.fillStyle = light ? orbitColors[i] : ink
@@ -145,28 +157,43 @@ export function createOrb() {
       n.depth = d * ct + n.y * st
       n.px = (n.x * ca + n.z * sa) * size
       n.py = (n.y * ct - d * st) * size
+      if (scatter > 0) {
+        const path = paths[i]
+        const step = Math.max(0, (scatter - path.delay) / (1 - path.delay))
+        const spread = step * step * (3 - 2 * step)
+        const push = spread * path.speed
+        n.px += push * (n.px + r * path.driftX)
+        n.py += push * (n.py + r * path.driftY) + r * spread * 0.44
+      }
     }
     c.lineWidth = light ? 0.95 : 0.68
     c.strokeStyle = spectrum ?? '#c3c4fa'
-    for (const [i, j] of links) {
-      const a = nodes[i],
-        b = nodes[j]
-      c.globalAlpha =
-        (light ? 0.115 : 0.07) +
-        0.28 * Math.max(0, a.depth) +
-        0.1 * (1 - Math.abs(b.depth))
-      c.beginPath()
-      c.moveTo(a.px, a.py)
-      c.lineTo(b.px, b.py)
-      c.stroke()
-    }
+    if (structure)
+      for (const [i, j] of links) {
+        const a = nodes[i],
+          b = nodes[j]
+        c.globalAlpha =
+          structure *
+          ((light ? 0.115 : 0.07) +
+            0.28 * Math.max(0, a.depth) +
+            0.1 * (1 - Math.abs(b.depth)))
+        c.beginPath()
+        c.moveTo(a.px, a.py)
+        c.lineTo(b.px, b.py)
+        c.stroke()
+      }
     for (let i = 0; i < count; i++) {
       const n = nodes[i]
       const depth = (n.depth + 1) * 0.5
       const alpha =
         (0.33 + depth * 0.57) *
         (0.8 + 0.2 * Math.sin(n.phase * 5 + t * ((i % 3) + 1) * 0.52))
-      const s = n.size * scale * (0.65 + depth * 0.62) * (light ? 1.32 : 1)
+      const s =
+        n.size *
+        scale *
+        (0.65 + depth * 0.62) *
+        (light ? 1.32 : 1) *
+        (1 + scatter * 0.38)
       c.globalAlpha = light ? Math.min(1, alpha * 1.32) : alpha
       c.fillStyle = spectrum
         ? n.px < -r * 0.28

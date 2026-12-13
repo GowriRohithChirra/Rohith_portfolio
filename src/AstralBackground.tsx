@@ -34,6 +34,8 @@ export default function AstralBackground({
       seen = false
     let light = false,
       scroll = 0,
+      heroTop = 0,
+      scatter = 0,
       quality = 1,
       slow = 0
     let meteor = 4,
@@ -61,6 +63,7 @@ export default function AstralBackground({
       canvas.height = Math.round(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       if (anchor) {
+        heroTop = rect.top + window.scrollY
         const box = anchor.getBoundingClientRect()
         x = box.left - rect.left + box.width / 2
         y = box.top - rect.top + box.height / 2
@@ -130,7 +133,17 @@ export default function AstralBackground({
       }
       ctx.globalAlpha = 1
       if (sphere && r > 0)
-        sphere(ctx, x, y + scroll * 24, r, time, cursor, light, quality)
+        sphere(
+          ctx,
+          x,
+          y + scroll * 24,
+          r,
+          time,
+          cursor,
+          light,
+          quality,
+          scatter,
+        )
     }
     function draw(now: number) {
       const dt = last ? Math.min(0.07, (now - last) / 1000) : 0
@@ -146,6 +159,13 @@ export default function AstralBackground({
       cursor.x += (target.x - cursor.x) * blend
       cursor.y += (target.y - cursor.y) * blend
       scroll += (Math.min(scrollY / h, 1) - scroll) * blend
+      if (sphere && y > 0) {
+        // Finish the burst while the globe's center is still on screen.
+        const travel = Math.min(y * 0.74, h * 0.44)
+        const progress = Math.max(0, Math.min(1, (scrollY - heroTop) / travel))
+        scatter += (progress - scatter) * (1 - Math.exp(-dt * 14))
+        if (Math.abs(progress - scatter) < 0.001) scatter = progress
+      }
       paint()
       frame = requestAnimationFrame(draw)
     }
