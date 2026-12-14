@@ -22,6 +22,7 @@ import { motion, MotionConfig } from 'motion/react'
 import { about, profile, sections } from './portfolio'
 
 import { Impact, Timeline, Skills, Credentials } from './Career'
+import { Analytics } from '@vercel/analytics/react'
 
 const socials = ['LinkedIn', 'GitHub'] as const
 const year = new Date().getFullYear()
@@ -334,6 +335,7 @@ function App() {
           Back to top <ArrowUp size={16} />
         </a>
       </footer>
+      <Analytics />
     </MotionConfig>
   )
 }
