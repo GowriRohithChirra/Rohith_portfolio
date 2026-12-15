@@ -187,9 +187,7 @@
   align-items: start;
 }
 .focus-grid svg,
-.academic svg,
-.recognition svg,
-.cert svg {
+.academic svg {
   color: var(--gold);
   stroke-width: 1.35;
 }
@@ -387,14 +385,12 @@
   grid-column: 2;
   padding-left: 10px;
 }
-.academic,
-.cert {
+.academic {
   display: flex;
   align-items: center;
   gap: 22px;
 }
-.academic strong,
-.cert span {
+.academic strong {
   font-weight: 450;
   white-space: nowrap;
   margin-left: auto;
@@ -403,43 +399,46 @@
   color: var(--gold);
 }
 .academic h3 {
-  margin-bottom: 10px;
+  margin: 18px 0 10px;
 }
+.degree-preview {
+  width: min(38%, 420px);
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 550;
+  cursor: zoom-in;
+}
+.degree-preview img {
+  width: 100%;
+  height: auto;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+  margin-bottom: 12px;
+  transition:
+    border-color 0.25s,
+    transform 0.25s;
+}
+.degree-preview:hover img {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+@media (max-width: 760px) {
+  .degree-preview {
+    width: min(100%, 420px);
+    margin: 12px auto 0;
+  }
+}
+
 #education h2:not(:first-child) {
   font-size: clamp(31px, 3.4vw, 56px);
   margin: 86px 0 38px;
 }
-.awards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-}
-.recognition {
-  border-top: 1px solid var(--hair);
-  padding-top: 26px;
-  color: var(--sub);
-}
-.recognition h3 {
-  font-size: 20px;
-  color: var(--ink);
-  margin: 20px 0 7px;
-  letter-spacing: -0.025em;
-}
-.cert {
-  padding: 22px 0;
-  border-top: 1px solid var(--hair);
-}
-.cert svg,
 .academic svg {
   flex-shrink: 0;
-}
-.cert strong {
-  font-size: 18px;
-  font-weight: 450;
-  letter-spacing: -0.02em;
-}
-.cert span {
-  color: var(--sub);
 }
 #contact {
   text-align: center;
@@ -488,8 +487,7 @@ footer small {
 @media (max-width: 760px) {
   .story,
   .career,
-  .focus-grid,
-  .awards {
+  .focus-grid {
     grid-template-columns: 1fr;
     gap: 30px;
   }
@@ -547,31 +545,6 @@ footer small {
   .toolset button {
     padding: 7px;
     font-size: 13px;
-  }
-  .cert {
-    display: grid;
-    grid-template-columns: 25px 1fr;
-    gap: 7px 14px;
-  }
-  .cert span {
-    grid-column: 2;
-    margin: 0;
-    font-size: 14px;
-  }
-  .cert strong {
-    font-size: 16px;
-  }
-  .recognition {
-    display: grid;
-    grid-template-columns: 25px 1fr;
-    gap: 7px 14px;
-  }
-  .recognition svg {
-    grid-row: span 2;
-  }
-  .recognition h3 {
-    font-size: 18px;
-    margin: 0;
   }
   #education h2:not(:first-child) {
     margin: 56px 0 25px;

@@ -1,0 +1,308 @@
+.credentials {
+  margin-top: 86px;
+  container-type: inline-size;
+}
+.credential-heading,
+.credential-controls,
+.credential-viewer :is(.credential-top, .credential-bottom, .credential-zoom),
+.credential-bottom > div,
+.credential-zoom > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.credential-heading {
+  justify-content: space-between;
+  margin-bottom: 34px;
+}
+#education .credential-heading h2 {
+  font-size: clamp(31px, 3.4vw, 56px);
+  margin: 0;
+}
+.credential-controls button,
+.credential-viewer button,
+.credential-viewer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--ink);
+  border: 1px solid var(--hair);
+  border-radius: 40px;
+  min-width: 42px;
+  height: 42px;
+  font-size: 13px;
+}
+.credential-controls button:has(span),
+.credential-viewer a {
+  padding-inline: 15px;
+}
+.credential-controls svg,
+.credential-viewer svg,
+.credential-preview > svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.7;
+}
+.credential-controls button:hover,
+.credential-viewer :is(button, a):hover {
+  background: var(--wash);
+  border-color: var(--accent);
+}
+.credential-viewer button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.credential-viewport {
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  padding-block: 10px;
+}
+.credential-viewport[data-loop='true']:not(:focus-within) {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 2.5%,
+    black 97.5%,
+    transparent
+  );
+}
+.credential-row {
+  display: flex;
+  gap: 24px;
+}
+.credential-card {
+  flex: 0 0 calc((100% - 24px) / 2);
+  min-width: 0;
+}
+.credential-open {
+  display: block;
+  text-align: left;
+  width: 100%;
+  border-radius: 14px;
+}
+.credential-open:focus-visible {
+  outline-offset: -3px;
+}
+.credential-preview,
+.credential-record {
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+}
+.credential-preview {
+  aspect-ratio: 1.41;
+  padding: 12px;
+  box-shadow: 0 8px 20px #0000000d;
+  transition: border-color 0.25s;
+}
+.credential-preview > svg {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  color: var(--ink);
+  background: var(--glass);
+  padding: 6px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.credential-open:is(:hover, :focus-visible) .credential-preview {
+  border-color: var(--accent);
+}
+.credential-open:is(:hover, :focus-visible) .credential-preview > svg {
+  opacity: 1;
+}
+.credential-open:hover .credential-media {
+  transform: scale(1.02);
+}
+.credential-media {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  transition: transform 0.35s var(--ease);
+  grid-template: 100% / 100%;
+}
+.credential-media :is(canvas, img) {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+.credential-caption {
+  display: grid;
+  gap: 5px;
+  padding: 16px 4px 8px;
+  line-height: 1.4;
+}
+.credential-caption strong {
+  font-size: 18px;
+  font-weight: 610;
+  letter-spacing: -0.025em;
+}
+.credential-caption span,
+.credential-top p {
+  font-size: 14px;
+  color: var(--sub);
+}
+.credential-record {
+  align-items: center;
+  gap: 14px;
+  border: none;
+  border-top: 1px solid var(--hair);
+  border-radius: 0;
+  background: transparent;
+  margin-top: 14px;
+  padding: 18px 0;
+}
+.credential-record > svg {
+  color: var(--gold);
+}
+.credential-record .credential-caption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 0;
+}
+.credential-viewer {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  border: none;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+.credential-viewer::backdrop {
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(16px);
+}
+.credential-sheet {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(14px, 2vw, 32px);
+  user-select: none;
+}
+.credential-sheet:fullscreen {
+  background: var(--paper);
+}
+.credential-top > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.credential-top strong {
+  font-size: clamp(16px, 1.5vw, 22px);
+  line-height: 1.3;
+  display: block;
+}
+.credential-top p {
+  margin-top: 4px;
+}
+.credential-frame {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  touch-action: none;
+  cursor: grab;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.credential-frame:active {
+  cursor: grabbing;
+}
+.credential-frame > div {
+  flex: none;
+}
+.credential-zoom,
+.credential-bottom {
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.credential-zoom output {
+  width: 56px;
+  text-align: center;
+}
+.credential-bottom {
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+}
+.credential-bottom > div {
+  margin-right: auto;
+}
+
+@container (max-width:610px) {
+  .credential-heading {
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .credential-card {
+    flex-basis: 90%;
+  }
+  .credential-row {
+    gap: 16px;
+  }
+  .credential-controls {
+    gap: 6px;
+  }
+  .credential-controls button:has(span) {
+    padding: 0 11px;
+  }
+  .credential-controls button {
+    min-width: 38px;
+    height: 38px;
+  }
+  .credential-caption strong {
+    font-size: 16px;
+  }
+}
+@media (max-width: 620px), (max-height: 550px) {
+  .credential-sheet {
+    gap: 10px;
+    padding: 10px;
+  }
+  .credential-viewer :is(button, a) {
+    height: 36px;
+    min-width: 36px;
+    font-size: 12px;
+  }
+  .credential-viewer a {
+    padding-inline: 10px;
+  }
+  .credential-viewer :is(.credential-top, .credential-bottom, .credential-zoom),
+  .credential-bottom > div,
+  .credential-zoom > div {
+    gap: 5px;
+  }
+  .credential-top p {
+    font-size: 12px;
+  }
+  .credential-bottom {
+    padding-top: 8px;
+  }
+  .credential-zoom output {
+    width: 44px;
+  }
+}

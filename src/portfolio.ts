@@ -11,7 +11,7 @@ export const profile = {
     'AI-Assisted Development',
   ] as const,
   email: 'gowrirohith2000@gmail.com',
-  resumeUrl: '',
+  resumeUrl: '/resume.pdf',
   LinkedIn: 'https://www.linkedin.com/in/gowri-rohith-chirra-39bb91250',
   GitHub: 'https://github.com/GowriRohithChirra',
 }
@@ -139,15 +139,4 @@ export const degree = [
   'University of Memphis · Fogelman College of Business & Economics',
   'August 2023 – May 2025',
   'GPA 3.64/4.0',
-]
-export const awards = [
-  ['Employee of the Month', '2025'],
-  ['Lean Manufacturing Award', 'Q4 2025'],
-  ['Lean Manufacturing Award', 'Q1 2026'],
-]
-export const certificates = [
-  ['Python Bootcamp', 'Udemy · 2022'],
-  ['Python Full Stack Training', 'JSpiders · 2023'],
-  ['Tableau Essential Training', '2024'],
-  ['Foundations: Data, Data, Everywhere', 'Google/Coursera · 2025'],
 ]

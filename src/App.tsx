@@ -203,7 +203,7 @@ function Hero() {
               View Experience <ArrowRight size={19} />
             </a>
             {profile.resumeUrl ? (
-              <a download href={profile.resumeUrl} className="button">
+              <a download="Gowri-Rohith-Chirra-Resume.pdf" href={profile.resumeUrl} className="button">
                 {resume}
               </a>
             ) : (

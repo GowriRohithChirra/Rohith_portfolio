@@ -1,9 +1,11 @@
-﻿import { useMotionPreference } from './useMotionPreference'
+import { awards, certificates, diploma } from './certificates'
+import CredentialGallery from './CertificateGallery'
+import { useMotionPreference } from './useMotionPreference'
 import { Brands, Logo } from './Brands'
 import { descriptions, toolNames } from './technology'
-import { useState, useRef, useEffect } from 'react'
-import { motion, useInView } from 'motion/react'
-import { Award, GraduationCap, BadgeCheck } from 'lucide-react'
+import { lazy, Suspense, useState, useRef, useEffect } from 'react'
+import { AnimatePresence, useInView } from 'motion/react'
+import { GraduationCap } from 'lucide-react'
 import {
   results,
   roles,
@@ -11,8 +13,6 @@ import {
   professional,
   personal,
   degree,
-  awards,
-  certificates,
 } from './portfolio'
 
 function Metric({
@@ -154,42 +154,57 @@ export function Skills() {
     </>
   )
 }
+const Viewer = lazy(() => import('./CertificateViewer'))
+
 export function Credentials() {
+  const [opener, setOpener] = useState<HTMLButtonElement | null>(null)
   return (
     <>
       <article className="academic">
-        <GraduationCap size={32} />
         <div>
+          <GraduationCap size={32} />
           <h3>{degree[0]}</h3>
           <p>{degree[1]}</p>
           <p>{degree[2]}</p>
+          <strong>{degree[3]}</strong>
         </div>
-        <strong>{degree[3]}</strong>
+        <button
+          className="degree-preview"
+          onClick={(event) => setOpener(event.currentTarget)}
+        >
+          <img
+            src={diploma.file}
+            alt=""
+            loading="lazy"
+            width="1423"
+            height="1117"
+          />
+          View degree certificate
+        </button>
       </article>
-      <h2 id="awards">Awards & Recognition</h2>
-      <div className="awards">
-        {awards.map(([name, date]) => (
-          <motion.article
-            key={date}
-            className="recognition"
-            initial={{ y: 12, opacity: 0.5 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true }}
-          >
-            <Award />
-            <h3>{name}</h3>
-            {date}
-          </motion.article>
-        ))}
-      </div>
-      <h2 id="certifications">Certifications</h2>
-      {certificates.map(([name, date]) => (
-        <div className="cert" key={name}>
-          <BadgeCheck />
-          <strong>{name}</strong>
-          <span>{date}</span>
-        </div>
-      ))}
+      <Suspense fallback={null}>
+        <AnimatePresence>
+          {opener && (
+            <Viewer
+              kind="diploma"
+              items={[diploma]}
+              initial={0}
+              close={() => setOpener(null)}
+              opener={opener}
+            />
+          )}
+        </AnimatePresence>
+      </Suspense>
+      <CredentialGallery
+        id="awards"
+        title="Awards & Recognition"
+        items={awards}
+      />
+      <CredentialGallery
+        id="certifications"
+        title="Certifications"
+        items={certificates}
+      />
     </>
   )
 }
