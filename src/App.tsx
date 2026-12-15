@@ -1,3 +1,4 @@
+import Specialties from './Specialties'
 import AstralBackground from './AstralBackground'
 import { useMotionPreference } from './useMotionPreference'
 import { Marquee } from './Brands'
@@ -196,14 +197,18 @@ function Hero() {
             <br />
             {words.at(-1)}
           </h1>
-          <p className="role">{profile.role}</p>
+          <Specialties paused={paused} />
           <p className="lead">{profile.bio}</p>
           <div className="actions">
             <a href="#experience" className="button primary">
               View Experience <ArrowRight size={19} />
             </a>
             {profile.resumeUrl ? (
-              <a download="Gowri-Rohith-Chirra-Resume.pdf" href={profile.resumeUrl} className="button">
+              <a
+                download="Gowri-Rohith-Chirra-Resume.pdf"
+                href={profile.resumeUrl}
+                className="button"
+              >
                 {resume}
               </a>
             ) : (
@@ -326,7 +331,7 @@ function App() {
       <footer className="wrap flex flex-wrap items-center justify-between gap-5 py-9">
         <Brand />
         <small>
-          © {year} {profile.name} · {profile.role}
+          © {year} {profile.name} · {profile.tagline}
         </small>
         <a href="#awards">Awards</a>
         <a href="#certifications">Certifications</a>

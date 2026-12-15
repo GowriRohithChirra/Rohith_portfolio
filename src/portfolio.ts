@@ -1,6 +1,14 @@
 export const profile = {
   name: 'Gowri Rohith Chirra',
-  role: 'Business Intelligence Engineer',
+  tagline: 'Business Intelligence, Data Engineering & Automation',
+  specialties: [
+    'Business Intelligence',
+    'Data Engineering',
+    'Business Analytics',
+    'Enterprise Applications',
+    'Intelligent Automation',
+    'AI-Assisted Development',
+  ],
   bio: 'Transforming complex data into actionable business insights, scalable digital solutions and intelligent enterprise systems.',
   areas: [
     'Business Intelligence',
@@ -36,7 +44,7 @@ export const results = [
 
 export const about = {
   summary:
-    'As a Business Intelligence Engineer, I translate business needs into reliable reports, applications and workflows that help teams make decisions.',
+    'I translate business needs into reliable reports, applications and workflows that help teams make decisions.',
   story:
     'In my current role as a Quality & Data Analyst at Hyve Solutions, I use Power BI and Power Platform to help teams track performance and investigate changes. I start with the decision a team needs to make, then identify the information they need to make it.',
   current:
