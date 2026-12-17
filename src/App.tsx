@@ -291,10 +291,11 @@ function App() {
                 <Boxes size={32} aria-hidden="true" />
                 <h3>Floor Stock Inventory Data Platform</h3>
                 <p>
-                  I built a Power Automate workflow that updates stock balances
-                  as teams record incoming and outgoing parts in SharePoint
-                  Online. It checks quantities, blocks duplicate entries and
-                  matches part numbers to descriptions.
+                  I built a Power Apps interface for teams to check parts in
+                  and out. The system validates quantities, prevents duplicate
+                  entries and matches part numbers to descriptions before
+                  updating stock balances in SharePoint Online. I used Power
+                  Automate to send email notifications about stock movements.
                 </p>
                 <p>
                   My Power BI dashboard shows usage by part and category.
