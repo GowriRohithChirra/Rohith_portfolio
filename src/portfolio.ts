@@ -60,13 +60,14 @@ export const roles = [
     title: 'Quality & Data Analyst',
     dates: 'July 2025 – Present',
     summary:
-      'I build Power Platform applications and data pipelines for manufacturing and quality operations.',
+      'I work with manufacturing, quality and engineering teams to investigate production delays, inventory discrepancies and defects. I also calculate how much time and money proposed changes could save.',
     highlights: [
-      'Build data pipelines that bring manufacturing records into reports for production and quality teams.',
-      'Use AI-assisted development to build Power Platform Code Apps for quality workflows.',
-      'Automate recurring workflows and use manufacturing analytics to help teams review production and quality trends.',
+      'Built Power BI scorecards that compare production output and turnaround times against targets. Automated recurring reports with Excel, SharePoint and Python, cutting manual reporting effort by 60%.',
+      'Reconciled records across Excel, SharePoint and Dataverse and flagged unusual values for review, reducing reporting discrepancies by 52%.',
+      'Built Power Apps Code Apps with React and TypeScript to replace spreadsheet workflows. Supervisors can check stock levels, and quality teams can track corrective actions across sites.',
+      'Worked with operations and engineering teams to identify root causes and track improvements. Together, we improved operational efficiency by 33% and reduced quality defects by 27%.',
     ],
-    tools: ['Power Apps', 'Power Automate', 'SharePoint', 'Power BI'],
+    tools: ['Power BI', 'SQL', 'Python', 'Power Apps', 'Power Automate', 'SharePoint'],
   },
   {
     company: 'University of Memphis',
