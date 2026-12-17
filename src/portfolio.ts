@@ -26,10 +26,12 @@ export const profile = {
 export const sections = [
   ['about', 'About'],
   ['expertise', 'Expertise'],
+  ['projects', 'Projects'],
   ['impact', 'Impact'],
   ['experience', 'Experience'],
   ['skills', 'Skills'],
   ['education', 'Education'],
+  ['certifications', 'Certifications'],
   ['contact', 'Contact'],
 ].map(([id, label]) => ({ id, label }))
 

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAPA workspace · Interactive sample</title>
+<script>if(location.search === '?preview') document.documentElement.className='preview'</script>
+<style>
+*{box-sizing:border-box}
+html{background:#101917;color:#f4f7f2;font:clamp(14px,1.2vw,19px)/1.5 'Segoe UI',Arial,sans-serif;--lime:#b6ed65;--line:1px solid #ffffff20}
+.preview{font-size:1.2vw;overflow:hidden}
+body{margin:0;background:radial-gradient(circle at 76% 23%,#253528,transparent 36%),radial-gradient(circle at 32% 30%,#202d2c,transparent 40%);min-height:100vh}
+main{max-width:84em;margin:auto;padding:2em 3em}
+header{display:grid;grid-template-columns:53% 47%;align-items:center;margin-bottom:3em}
+small{display:block;font-size:.69em;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--lime)}
+h1{font-size:3.65em;letter-spacing:-.055em;line-height:1.06;margin:.46em 0}
+em{color:var(--lime);font-style:normal}
+p{color:#c0ceca;max-width:36em;margin:0 0 1.4em}
+a{display:inline-flex;gap:2em;background:var(--lime);padding:.95em 1.4em;border-radius:.55em;text-decoration:none;color:#122206;font-weight:700;font-size:.92em}
+a:hover{background:#d2ff90}
+aside{width:21em;aspect-ratio:1;border:1px dashed #b6ed6544;border-radius:50%;margin:auto;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#45553e,#303d31 43%,transparent 44%,transparent 58%,#b6ed6555 58.3%,transparent 58.7%)}
+aside strong{text-align:center;font-size:1.2em;letter-spacing:-.03em}
+svg{display:block;width:3em;margin:0 auto .5em;stroke:var(--lime);fill:none;stroke-width:1.5}
+aside div,article,section{background:#1c2825;border:var(--line);border-radius:.8em}
+aside div{position:absolute;font-size:.81em;padding:.8em 1.2em;box-shadow:0 .5em 2em #0002}
+aside div:nth-of-type(1){top:7%;left:-21%}
+aside div:nth-of-type(2){top:44%;right:-25%}
+aside div:nth-of-type(3){bottom:6%;left:-15%}
+h2{letter-spacing:-.035em;margin:.3em 0 .7em}
+footer,section{display:grid;gap:1em;grid-template-columns:repeat(3,1fr)}
+article{padding:1.4em}
+article b{display:block;margin:.6em 0 .35em;font-size:1.15em}
+article p{font-size:.9em;margin:0}
+section{margin-top:1.3em;padding:1.3em;grid-template-columns:1.3fr repeat(4,1fr);align-items:center}
+section div{border-left:var(--line);padding-left:1.3em;color:#c0ceca;font-size:.87em}
+section b{display:block;color:white;font-size:2em}
+details{padding:1em 0;border-bottom:var(--line)}
+summary{cursor:pointer;font-weight:600}
+details p{margin:.8em 0 0}
+[hidden]{display:none}
+@media(max-width:850px){
+html:not(.preview) main{padding:1.6em}
+html:not(.preview) :is(header,footer){grid-template-columns:1fr}
+html:not(.preview) aside{margin-top:3em;font-size:min(2.65vw,15px)}
+html:not(.preview) h1{font-size:clamp(2em,8vw,3.6em)}
+html:not(.preview) section{grid-template-columns:1fr 1fr}
+html:not(.preview) section strong{grid-column:1/-1}
+}
+</style>
+<main>
+<header>
+<div>
+  <small>● &nbsp; Quality without compromise</small>
+  <h1>Drive Quality.<br>Resolve Issues.<br><em>Prevent Recurrence.</em></h1>
+  <p>Track corrective and preventive actions from the first report through root cause analysis and verification.</p>
+  <a href="#workspace">Enter CAPA workspace <span>→</span></a>
+</div>
+<aside>
+  <strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 7V15Q28 24 16 30Q4 24 4 15V7Z M10 15l4 4 8-9"/></svg>Quality, by design.</strong>
+  <div><small>01 / Identify</small>Find the root cause</div>
+  <div><small>02 / Resolve</small>Assign an action</div>
+  <div><small>03 / Verify</small>Check the results</div>
+</aside>
+</header>
+<small>A stronger quality culture</small>
+<h2>Purpose in every action.</h2>
+<footer>
+  <article><small>01 &nbsp; / &nbsp; Resolve</small><b>Corrective action</b><p>Document the cause of a defect, assign an owner and agree on a due date.</p></article>
+  <article><small>02 &nbsp; / &nbsp; Prevent</small><b>Preventive action</b><p>Identify similar risks across production lines before another defect occurs.</p></article>
+  <article><small>03 &nbsp; / &nbsp; Improve</small><b>Continuous improvement</b><p>Review follow-up checks and update standard procedures when a fix works.</p></article>
+</footer>
+<section>
+  <strong>Quality at a glance<small>Sample data</small></strong>
+  <div>Open CAPAs<b>12</b></div><div>In progress<b>7</b></div><div>Awaiting verification<b>3</b></div><div>Closed this month<b>18</b></div>
+</section>
+<div id="workspace" tabindex="-1" hidden>
+  <h2>Selected actions</h2>
+  <details open><summary>CA-012 · Missing carton labels · In progress</summary><p>Packaging team · Add a barcode check before cartons leave the line. Review the next 50 cartons for missing labels.</p></details>
+  <details><summary>CA-009 · Loose fasteners · Awaiting verification</summary><p>Quality team · Confirm torque readings across three shifts after tool calibration.</p></details>
+  <details><summary>PA-004 · Gauge calibration · Open</summary><p>Maintenance team · Schedule reminders for gauges due for calibration next month.</p></details>
+</div>
+</main>
+<script>
+const panel = document.querySelector('#workspace')
+function showActions(){
+  panel.hidden = location.hash !== '#workspace'
+  if(!panel.hidden){panel.focus(); panel.scrollIntoView()}
+}
+window.addEventListener('hashchange',showActions)
+showActions()
+</script>
+</html>

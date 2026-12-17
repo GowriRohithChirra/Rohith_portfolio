@@ -12,7 +12,16 @@ export type Certificate = {
 // Use only originals approved for public display. Set file to '/certificates/name.pdf'
 // or a PNG/JPEG/WebP path. An empty thumbnail uses the image or PDF page 1.
 // Only include credentialId and verificationUrl when approved for public use.
+export const featuredCertification: Certificate = {
+  title: 'Microsoft Certified: Power Platform Developer Associate',
+  issuer: 'Microsoft',
+  issueDate: 'December 16, 2026',
+  file: '/certificates/power-platform.png',
+  thumbnail: '',
+}
+
 export const certificates: Certificate[] = [
+  featuredCertification,
   {
     title: 'Python Bootcamp',
     issuer: 'Udemy',

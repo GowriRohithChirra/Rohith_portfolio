@@ -353,6 +353,22 @@ h1 {
   max-width: min(94%, 46ch);
   text-wrap: pretty;
 }
+.featured-certification {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.featured-certification svg {
+  flex-shrink: 0;
+}
+.featured-certification:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -404,7 +420,7 @@ h1 {
     gap: 10px;
   }
 }
-@media (max-width: 1080px) {
+@media (max-width: 1240px) {
   .nav-end .menu-toggle {
     display: grid;
   }

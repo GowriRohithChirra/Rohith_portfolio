@@ -195,6 +195,55 @@
   grid-column: 2;
   max-width: 45ch;
 }
+.project-previews {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 22px;
+  margin-top: 12px;
+}
+.capa-preview {
+  position: relative;
+  gap: 0;
+}
+.capa-preview a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.project-previews iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.38;
+  border-radius: 10px;
+  pointer-events: none;
+  border: 1px solid var(--hair);
+}
+.project-previews img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--hair);
+}
+.project-previews span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+.project-previews a:hover {
+  color: var(--accent);
+}
+#projects .focus-grid {
+  align-items: start;
+}
+#projects .project-result {
+  color: var(--accent);
+  font-weight: 600;
+}
+#projects .brand-list {
+  grid-column: 2;
+}
 #impact {
   isolation: isolate;
   overflow: clip;

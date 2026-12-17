@@ -1,7 +1,8 @@
 import Specialties from './Specialties'
+import { featuredCertification } from './certificates'
 import AstralBackground from './AstralBackground'
 import { useMotionPreference } from './useMotionPreference'
-import { Marquee } from './Brands'
+import { Brands, Marquee } from './Brands'
 import Focus from './Focus'
 import { useStory } from './useStory'
 import { useEffect, useState } from 'react'
@@ -10,6 +11,9 @@ import {
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
+  BadgeCheck,
+  Boxes,
+  ClipboardCheck,
   Download,
   Mail,
   Menu,
@@ -199,6 +203,11 @@ function Hero() {
           </h1>
           <Specialties paused={paused} />
           <p className="lead">{profile.bio}</p>
+          <a className="featured-certification" href="#certifications">
+            <BadgeCheck size={20} aria-hidden="true" />
+            <span>{featuredCertification.title}</span>
+            <ArrowDown size={15} aria-hidden="true" />
+          </a>
           <div className="actions">
             <a href="#experience" className="button primary">
               View Experience <ArrowRight size={19} />
@@ -272,6 +281,81 @@ function App() {
           <div className="wrap">
             <h2>What I Do</h2>
             <Focus />
+          </div>
+        </section>
+        <section className="detail" id="projects">
+          <div className="wrap">
+            <h2>Projects</h2>
+            <div className="focus-grid">
+              <article>
+                <Boxes size={32} aria-hidden="true" />
+                <h3>Floor Stock Inventory Data Platform</h3>
+                <p>
+                  I built a Power Automate workflow that updates stock balances
+                  as teams record incoming and outgoing parts in SharePoint
+                  Online. It checks quantities, blocks duplicate entries and
+                  matches part numbers to descriptions.
+                </p>
+                <p>
+                  My Power BI dashboard shows usage by part and category.
+                  DAX measures classify usage as high, medium or low and
+                  highlight parts that fall below their stock thresholds.
+                </p>
+                <p className="project-result">
+                  60% fewer manual inventory updates and 35% fewer data entry errors.
+                </p>
+                <Brands
+                  tools={['Power Apps', 'SharePoint', 'Power Automate', 'Power BI', 'SQL', 'DAX']}
+                />
+                <div className="project-previews">
+                  {[
+                    ['dashboard', 'Power BI inventory dashboard'],
+                    ['tracker', 'Power Apps floor stock tracker'],
+                  ].map(([file, label]) => (
+                    <a key={file} href={`/projects/${file}.png`} target="_blank" rel="noopener noreferrer">
+                      <img src={`/projects/${file}.png`} loading="lazy" alt="" width="1774" height="887" />
+                      <span>{label} · Sample data <ArrowUpRight size={16} aria-hidden="true" /></span>
+                    </a>
+                  ))}
+                </div>
+              </article>
+              <article>
+                <ClipboardCheck size={32} aria-hidden="true" />
+                <h3>Enterprise Event Management</h3>
+                <p>
+                  I built a Power Apps Code App for manufacturing sites worldwide
+                  to report quality events and track corrective and preventive actions
+                  (CAPA). Reviewers assess safety and quality risks, decide
+                  whether to escalate and follow 3D or 8D workflows.
+                </p>
+                <p>
+                  SharePoint keeps each event’s evidence, actions and history
+                  together. Role-based dashboards show progress, while Power
+                  Automate sends due-date reminders and escalation emails.
+                </p>
+                <Brands
+                  tools={['Power Apps', 'React', 'TypeScript', 'SharePoint', 'Power Automate']}
+                />
+                <div className="project-previews capa-preview">
+                    <iframe
+                      src="/projects/capa.html?preview"
+                      title="CAPA workspace preview"
+                      loading="lazy"
+                      tabIndex={-1}
+                      aria-hidden="true"
+                    />
+                  <a href="/projects/capa.html" target="_blank" rel="noopener noreferrer">
+                    <span>Explore the CAPA workspace · Sample data <ArrowUpRight size={16} aria-hidden="true" /></span>
+                  </a>
+                </div>
+                <div className="project-previews">
+                  <a href="/projects/vite.html" target="_blank" rel="noopener noreferrer">
+                    <img src="/projects/vite.png" alt="" width="1440" height="820" loading="lazy" />
+                    <span>React + Vite · Starter page demo <ArrowUpRight size={16} aria-hidden="true" /></span>
+                  </a>
+                </div>
+              </article>
+            </div>
           </div>
         </section>
         <section className="detail" id="impact">

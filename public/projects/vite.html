@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>React + Vite | Development preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#141419;color:#faf9ff;font:clamp(14px,1.35vw,20px)/1.5 "Segoe UI",sans-serif;--line:1px solid #36353f}
+main{max-width:54em;margin:auto;border-inline:var(--line);min-height:100vh}
+header{text-align:center;padding:2em 1em;background:radial-gradient(ellipse at top,#2b2342,transparent 66%)}
+svg{width:10em;display:block;margin:auto}
+h1{font-size:2.65em;letter-spacing:-.055em;margin:.25em 0 0}
+p{color:#bcbaca;margin:.35em 0 1.2em}
+button,a{display:inline-block;border-radius:.45em;padding:.5em .9em;background:#24242e;color:inherit;font:inherit;font-size:.9em;text-decoration:none;border:1px solid #393843;cursor:pointer}
+button{color:#d9afff;background:#322044;border-color:#67458b;min-width:8em}
+button:hover,a:hover{border-color:#bd80ff}
+footer{display:grid;grid-template-columns:1fr 1fr;border-block:var(--line)}
+section{padding:1.55em}
+section+section{border-left:var(--line)}
+small{color:#be86ff;font:600 .8em monospace}
+h2{margin:.55em 0 0;font-size:1.2em;letter-spacing:-.025em}
+@media(max-width:620px){footer{grid-template-columns:1fr}section+section{border-top:var(--line);border-left:none}}
+</style>
+<main>
+<header>
+  <svg viewBox="0 0 180 150" role="img" aria-label="React and Vite">
+    <defs>
+      <linearGradient id="edge"><stop stop-color="#5621ad"/><stop offset=".5" stop-color="#cd85ff"/><stop offset="1" stop-color="#6422e6"/></linearGradient>
+      <linearGradient id="v" x2=".6" y2="1"><stop stop-color="#50d9ff"/><stop offset="1" stop-color="#a53aff"/></linearGradient>
+      <path id="tile" d="M21 41Q14 36 22 31L82 3Q90 0 98 3L158 31Q166 36 159 41L98 71Q90 75 82 71Z"/>
+    </defs>
+    <use href="#tile" y="74" fill="url(#edge)"/>
+    <use href="#tile" y="66" fill="#17141f" stroke="#9351ee"/>
+    <path fill="url(#v)" d="M65 92L90 98 115 92 90 119Z"/>
+    <path fill="#ffda47" d="M87 89L99 87 93 98 100 97 85 113 89 102 83 103Z"/>
+    <use href="#tile" y="8" fill="#13131a" stroke="#494853"/>
+    <use href="#tile" fill="#21212b" stroke="#676475"/>
+    <image href="../brands/react.svg" x="65" y="12" width="50" height="50" transform="translate(0 11) scale(1 .7)"/>
+  </svg>
+  <h1>React + Vite</h1>
+  <p>Try the counter in this starter page demo.</p>
+  <button type="button" aria-live="polite">Count is 0</button>
+</header>
+<footer>
+  <section><small>01 / DOCUMENTATION</small><h2>Get started</h2><p>Explore the tools behind this demo.</p>
+    <a href="https://vite.dev/guide/">Explore Vite ↗</a> <a href="https://react.dev/learn">Learn React ↗</a>
+  </section>
+  <section><small>02 / COMMUNITY</small><h2>Connect with us</h2><p>Join the Vite community.</p>
+    <a href="https://github.com/vitejs/vite">GitHub ↗</a> <a href="https://chat.vite.dev/">Discord ↗</a>
+  </section>
+</footer>
+</main>
+<script>
+let count = 0
+const button = document.querySelector('button')
+button.onclick = () => { button.textContent = 'Count is ' + ++count }
+</script>
+</html>
