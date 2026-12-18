@@ -1,65 +1,85 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import './factory.css'
 
 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 const shifts = [
   {
     name: 'Day',
-    goal: 500,
+    fixed: 1800,
     output: [472, 508, 490, 386, 514, 531, 495],
-    defects: [8, 4, 6, 19, 5, 4, 6],
+    hours: [4, 2, 3, 14, 2, 0, 2],
   },
   {
     name: 'Night',
-    goal: 400,
+    fixed: 1500,
     output: [412, 396, 427, 389, 371, 403, 420],
-    defects: [4, 9, 5, 6, 10, 5, 3],
+    hours: [1, 3, 0, 6, 9, 1, 2],
   },
 ]
-const number = (n: number) => n.toLocaleString('en-US')
-const pct = (n: number) => (100 * n).toFixed(1) + '%'
+const usd = (v: number) =>
+  v.toLocaleString('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 2,
+  })
+const target = 10
+const rate = 45
+const material = 6
 
 export default function Factory() {
   const [shift, setShift] = useState('All shifts')
   const [day, setDay] = useState(3)
+  const [reduction, setReduction] = useState(0)
   const selected = shifts.filter(
-    (s) => shift === 'All shifts' || shift === s.name,
+    (s) => shift === 'All shifts' || s.name === shift,
   )
   const sum = (get: (s: (typeof shifts)[number]) => number) =>
     selected.reduce((a, s) => a + get(s), 0)
-  const goal = sum((s) => s.goal)
-  const data = days.map((name, i) => ({
-    name,
-    units: sum((s) => s.output[i]),
-    rejects: sum((s) => s.defects[i]),
-  }))
+  const fixed = sum((s) => s.fixed)
+  const data = days.map((name, i) => {
+    const units = sum((s) => s.output[i])
+    const hours = sum((s) => s.hours[i])
+    const overtime = hours * rate * (1 - reduction / 100)
+    const spend = units * material + fixed + overtime
+    return { name, units, hours, overtime, spend, cost: spend / units }
+  })
   const total = data.reduce((a, d) => a + d.units, 0)
-  const rejected = data.reduce((a, d) => a + d.rejects, 0)
+  const spend = data.reduce((a, d) => a + d.spend, 0)
+  const savings =
+    (data.reduce((a, d) => a + d.hours, 0) * rate * reduction) / 100
   const focus = data[day]
-  const gap = focus.units - goal
+  const gap = focus.spend - focus.units * target
+  const parts = [
+    ['Materials', material],
+    ['Labor & overhead', fixed / focus.units],
+    ['Overtime', focus.overtime / focus.units],
+  ] as const
   return (
     <section className="factory" aria-label="Manufacturing case study">
       <div className="case-copy">
-        <small>Featured case study</small>
-        <h3>Manufacturing operations &amp; quality</h3>
+        <small>Manufacturing case study</small>
+        <h3>What drives the cost of each unit?</h3>
         <p>
-          Supervisors needed to see where production fell short and whether
-          quality issues appeared on the same shift. I built Power Apps forms
-          for operators to record production counts, stock movements and quality
-          observations in SharePoint.
+          At Hyve Solutions, I used SQL, Excel and DAX to calculate cost per
+          unit, labor hours saved and operating cost variances. I built Power BI
+          scorecards so production teams could compare actual output with their
+          targets.
         </p>
         <p>
-          Power Automate routed the records into a shared workflow. I built
-          Power BI views for operators, supervisors and managers to compare
-          daily output with targets and investigate exceptions.
+          When a line produces fewer units, the same shift costs more per unit.
+          Overtime can widen the gap. This sample week shows how to separate
+          those effects.
         </p>
-        <strong>45% less manual data collection</strong>
-        <strong>30% faster response to operational issues</strong>
+        <strong>Try Thursday’s day shift</strong>
+        <p>
+          Reduce overtime to zero. Can the line reach $10 per unit at the same
+          output?
+        </p>
       </div>
       <div className="plant">
-        <small>Interactive demo · Sample data</small>
+        <small>Interactive cost model · Sample data</small>
         <div className="plant-head">
-          <h4>Weekly production</h4>
+          <h4>Production economics</h4>
           <select
             aria-label="Production shift"
             value={shift}
@@ -72,9 +92,9 @@ export default function Factory() {
         </div>
         <dl>
           {[
-            ['Units made', number(total)],
-            ['Target met', pct(total / (7 * goal))],
-            ['Defect rate', pct(rejected / total)],
+            ['Weekly output', total.toLocaleString('en-US')],
+            ['Cost / unit', usd(spend / total)],
+            ['Weekly spend', usd(spend)],
           ].map(([label, value]) => (
             <div key={label}>
               <dt>{label}</dt>
@@ -82,10 +102,11 @@ export default function Factory() {
             </div>
           ))}
         </dl>
+        <div className="plant-key">$10 target per unit</div>
         <div
           className="plant-chart"
           role="group"
-          aria-label="Choose a day to inspect"
+          aria-label="Daily cost per unit. Select a day for the breakdown."
         >
           {data.map((d, i) => (
             <button
@@ -93,38 +114,65 @@ export default function Factory() {
               key={d.name}
               aria-pressed={day === i}
               aria-label={
-                d.name + ', ' + d.units + ' units, ' + d.rejects + ' defective'
+                d.name + ', ' + d.units + ' units at ' + usd(d.cost) + ' each'
               }
               onClick={() => setDay(i)}
             >
-              <span>{d.units}</span>
-              <i style={{ height: (d.units / goal) * 72 + '%' }} />
+              <span>{usd(d.cost)}</span>
+              <i style={{ height: (d.cost / 14) * 100 + '%' }}>
+                <b style={{ height: (d.overtime / d.spend) * 100 + '%' }} />
+                <b style={{ height: (fixed / d.spend) * 100 + '%' }} />
+              </i>
               <em>{d.name}</em>
             </button>
           ))}
         </div>
-        <div className="plant-key">Daily target · {number(goal)} units</div>
         <div className="plant-note" aria-live="polite">
-          <b>
-            {focus.name} · {shift}
-          </b>{' '}
-          ·{' '}
-          {gap === 0
-            ? 'On target'
-            : Math.abs(gap) +
-              ' units ' +
-              (gap < 0 ? 'below' : 'above') +
-              ' target'}{' '}
-          · {focus.rejects} defective ({pct(focus.rejects / focus.units)})
+          <div className="cost-row">
+            <b>
+              {focus.name} · {focus.units} units
+            </b>
+            <strong>
+              {Math.abs(gap) < 0.005
+                ? 'On budget'
+                : usd(Math.abs(gap)) +
+                  (gap > 0 ? ' over budget' : ' under budget')}
+            </strong>
+          </div>
+          <div className="cost-parts">
+            {parts.map(([name, value]) => (
+              <div key={name}>
+                {name}
+                <b>{usd(value)}/unit</b>
+              </div>
+            ))}
+          </div>
+        </div>
+        <label className="cost-row" htmlFor="overtime-cut">
+          Reduce overtime hours <b>{reduction}%</b>
+        </label>
+        <input
+          id="overtime-cut"
+          type="range"
+          min="0"
+          max="100"
+          step="5"
+          value={reduction}
+          onChange={(e) => setReduction(Number(e.target.value))}
+        />
+        <div className="cost-row">
+          <span>Weekly savings at the same output</span>
+          <strong>{usd(savings)}</strong>
         </div>
         <details>
-          <summary>How to read this report</summary>
+          <summary>Model assumptions</summary>
           <p>
-            This browser demo recreates the analysis with fictional figures.
-            Choose a shift and select a day to inspect it. Target attainment
-            divides total output by planned output. The defect rate divides
-            defective units by total output. Compare Thursday’s shifts to see
-            which accounts for most of the shortfall.
+            Materials cost $6 per unit. Regular labor and overhead total $1,800
+            per day shift and $1,500 per night shift. Each overtime hour costs
+            $45. The slider assumes productivity improvements replace overtime
+            without reducing output or adding costs. Weekly unit cost equals
+            total spend divided by units produced. Daily budget equals actual
+            units times $10. Figures are fictional and rounded for display.
           </p>
         </details>
       </div>

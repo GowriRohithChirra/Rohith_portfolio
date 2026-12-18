@@ -188,3 +188,102 @@
     font-size: 13px;
   }
 }
+.plant-chart:after {
+  top: 48px;
+}
+.plant-chart i,
+.plant-chart button[aria-pressed='true'] i {
+  background: #777dbb;
+  overflow: hidden;
+}
+.plant-chart i b {
+  display: block;
+  background: #ef9b68;
+}
+.plant-chart i b + b {
+  background: #57bfb6;
+}
+.plant-chart button[aria-pressed='true'] i {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.plant-chart em {
+  margin-top: 4px;
+}
+.plant-chart button span {
+  top: calc(100% + 23px);
+}
+.plant-key {
+  margin-bottom: 8px;
+}
+.cost-row,
+.cost-parts {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.cost-row strong,
+.cost-row b {
+  color: var(--accent);
+}
+.cost-parts {
+  border-top: 1px solid var(--hair);
+  padding-top: 10px;
+  margin-top: 10px;
+  color: var(--sub);
+  font-size: 12px;
+}
+.cost-parts div:before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 5px;
+  background: #777dbb;
+}
+.cost-parts div:nth-child(2):before {
+  background: #57bfb6;
+}
+.cost-parts div:nth-child(3):before {
+  background: #ef9b68;
+}
+.cost-parts b {
+  display: block;
+  color: var(--ink);
+  font-size: 14px;
+}
+.plant input {
+  display: block;
+  width: 100%;
+  height: 28px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.plant details {
+  margin-top: 14px;
+}
+.plant dd {
+  font-size: clamp(17px, 1.8vw, 27px);
+}
+@media (max-width: 540px) {
+  .plant-chart button span {
+    font-size: clamp(9px, 2.7vw, 12px);
+    letter-spacing: -0.05em;
+  }
+  .cost-parts,
+  .cost-row {
+    font-size: 12px;
+  }
+  .cost-parts div {
+    width: 100%;
+    display: flex;
+    align-items: center;
+  }
+  .cost-parts b {
+    margin-left: auto;
+    font-size: 12px;
+  }
+}
