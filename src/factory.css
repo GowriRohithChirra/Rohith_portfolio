@@ -1,0 +1,190 @@
+.factory {
+  display: grid;
+  grid-template-columns: 4fr 6fr;
+  align-items: center;
+  gap: 5%;
+  margin: 0 0 5rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid var(--hair);
+}
+.factory small {
+  display: block;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 11px;
+  font-weight: 600;
+}
+.case-copy h3 {
+  margin: 14px 0;
+  font-size: clamp(26px, 2.4vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+.case-copy p {
+  margin-bottom: 1em;
+}
+.case-copy strong {
+  display: block;
+  color: var(--accent);
+  font-size: 15px;
+}
+.plant {
+  background: linear-gradient(140deg, var(--wash), transparent), var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 20px;
+  padding: clamp(16px, 2.3vw, 34px);
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.plant-head,
+.plant dl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0 22px;
+}
+.plant h4 {
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.plant select {
+  background: var(--paper);
+  border: 1px solid var(--hair);
+  border-radius: 9px;
+  padding: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.plant dt,
+.plant-key,
+.plant details {
+  font-size: 13px;
+  color: var(--sub);
+}
+.plant dd {
+  font-size: clamp(19px, 2vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+.plant-chart {
+  position: relative;
+  display: flex;
+  height: 216px;
+  padding-bottom: 48px;
+  background: linear-gradient(var(--hair), transparent 1px) 0 0/100% 42px;
+}
+.plant-chart:after {
+  content: '';
+  position: absolute;
+  top: 47px;
+  width: 100%;
+  border-top: 1px dashed var(--gold);
+  pointer-events: none;
+}
+.plant-chart button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-direction: column;
+  width: 14.2857%;
+  font-size: 12px;
+  color: var(--sub);
+  cursor: pointer;
+}
+.plant-chart i {
+  display: block;
+  width: 58%;
+  background: var(--violet);
+  opacity: 0.7;
+  border-radius: 5px 5px 0 0;
+  flex: none;
+  margin: 0;
+}
+.plant-chart em {
+  position: absolute;
+  top: 100%;
+  font-style: normal;
+}
+.plant-chart button span {
+  position: absolute;
+  top: calc(100% + 19px);
+  color: var(--ink);
+  font-weight: 600;
+}
+.plant-chart button[aria-pressed='true'] i {
+  background: var(--gold);
+  opacity: 1;
+}
+.plant-chart button:hover i {
+  opacity: 1;
+}
+.plant-chart button[aria-pressed='true'] {
+  font-weight: 700;
+  color: var(--ink);
+}
+.plant-key {
+  text-align: right;
+  color: var(--gold);
+}
+.plant-key:before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  border-top: 1px dashed;
+  margin: 0 8px 4px;
+}
+.plant-note {
+  background: var(--paper);
+  padding: 12px;
+  border-radius: 8px;
+  margin: 14px 0;
+  font-size: 14px;
+}
+.plant summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+.plant details p {
+  font-size: 14px;
+  margin-top: 10px;
+}
+@media (max-width: 960px) {
+  .factory {
+    grid-template-columns: 100%;
+    gap: 28px;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+  }
+}
+@media (max-width: 540px) {
+  .plant dt,
+  .plant-chart button {
+    font-size: 11px;
+  }
+  .plant {
+    padding: 14px;
+  }
+  .plant dl {
+    gap: 4px;
+  }
+  .plant-chart i {
+    width: 69%;
+  }
+  #projects .focus-grid article {
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 12px;
+  }
+  #projects .focus-grid p,
+  #projects .brand-list {
+    grid-column: 1/-1;
+  }
+  .project-previews span {
+    font-size: 13px;
+  }
+}

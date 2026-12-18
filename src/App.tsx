@@ -1,3 +1,4 @@
+import Factory from './Factory'
 import Specialties from './Specialties'
 import { featuredCertification } from './certificates'
 import AstralBackground from './AstralBackground'
@@ -286,6 +287,7 @@ function App() {
         <section className="detail" id="projects">
           <div className="wrap">
             <h2>Projects</h2>
+            <Factory />
             <div className="focus-grid">
               <article>
                 <Boxes size={32} aria-hidden="true" />
@@ -314,8 +316,9 @@ function App() {
                     ['tracker', 'Power Apps floor stock tracker'],
                   ].map(([file, label]) => (
                     <a key={file} href={`/projects/${file}.png`} target="_blank" rel="noopener noreferrer">
-                      <img src={`/projects/${file}.png`} loading="lazy" alt="" width="1774" height="887" />
-                      <span>{label} · Sample data <ArrowUpRight size={16} aria-hidden="true" /></span>
+                      <img src={`/projects/${file}-1080.webp`} srcSet={`/projects/${file}-540.webp 540w, /projects/${file}-1080.webp 1080w`} sizes="(max-width: 960px) 90vw, 42vw" loading="lazy" decoding="async" alt={label} width="1774" height="887" />
+                      <span>{label} · Sample data · Full size <ArrowUpRight size={16} aria-hidden="true" /></span>
+                      <p>{file === "dashboard" ? "Inspect usage by part and category, then check which items are below their stock thresholds." : "Follow a stock movement from part selection through quantity entry and balance updates."}</p>
                     </a>
                   ))}
                 </div>
