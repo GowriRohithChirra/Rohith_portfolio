@@ -9,7 +9,7 @@ export const profile = {
     'Intelligent Automation',
     'AI-Assisted Development',
   ],
-  bio: 'Transforming complex data into actionable business insights, scalable digital solutions and intelligent enterprise systems.',
+  bio: 'I build Power BI dashboards and automate manufacturing reports. At Hyve Solutions, I cut manual reporting effort by 60%.',
   areas: [
     'Business Intelligence',
     'Data Engineering',
@@ -133,6 +133,12 @@ export const groups = {
   ],
 }
 export const professional = [
+  'DAX',
+  'Power Query',
+  'Data Modeling',
+  'React',
+  'TypeScript',
+  'Workflow Automation',
   'Python',
   'SQL',
   'R',
@@ -144,7 +150,7 @@ export const professional = [
   'Power Automate',
   'Power Apps',
 ]
-export const personal = ['React', 'TypeScript', 'HTML', 'CSS', 'Tailwind CSS']
+export const personal = ['HTML', 'CSS', 'Tailwind CSS']
 export const degree = [
   'Master of Science in Information Systems',
   'University of Memphis · Fogelman College of Business & Economics',

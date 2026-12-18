@@ -209,8 +209,8 @@ function Hero() {
             <ArrowDown size={15} aria-hidden="true" />
           </a>
           <div className="actions">
-            <a href="#experience" className="button primary">
-              View Experience <ArrowRight size={19} />
+            <a href="#projects" className="button primary">
+              View Projects <ArrowRight size={19} />
             </a>
             {profile.resumeUrl ? (
               <a
@@ -322,7 +322,7 @@ function App() {
               </article>
               <article>
                 <ClipboardCheck size={32} aria-hidden="true" />
-                <h3>Enterprise Event Management</h3>
+                <h3>Manufacturing Quality & Corrective Actions</h3>
                 <p>
                   I built a Power Apps Code App for manufacturing sites worldwide
                   to report quality events and track corrective and preventive actions
@@ -347,12 +347,6 @@ function App() {
                     />
                   <a href="/projects/capa.html" target="_blank" rel="noopener noreferrer">
                     <span>Explore the CAPA workspace · Sample data <ArrowUpRight size={16} aria-hidden="true" /></span>
-                  </a>
-                </div>
-                <div className="project-previews">
-                  <a href="/projects/vite.html" target="_blank" rel="noopener noreferrer">
-                    <img src="/projects/vite.png" alt="" width="1440" height="820" loading="lazy" />
-                    <span>React + Vite · Starter page demo <ArrowUpRight size={16} aria-hidden="true" /></span>
                   </a>
                 </div>
               </article>
