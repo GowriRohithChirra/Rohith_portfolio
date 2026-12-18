@@ -619,3 +619,15 @@ footer small {
     height: 36px;
   }
 }
+
+#impact {padding-block:clamp(36px,4vw,64px)}
+#impact h2 {font-size:clamp(25px,2.4vw,38px);margin-bottom:22px}
+.metrics > div {padding-block:20px 8px}
+.metrics strong {font-size:clamp(42px,4.6vw,72px);margin-bottom:6px}
+@media(min-width:761px){.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#projects h2 {margin-bottom:22px}
+.work-links {display:flex;gap:10px 28px;flex-wrap:wrap;margin:0 0 40px}
+.work-links a {color:var(--accent);font-size:14px;font-weight:550;padding-block:6px;border-bottom:1px solid var(--hair)}
+.work-links a:hover {color:var(--ink);border-color:currentColor}
+#projects .project-previews p {font-size:14px;line-height:1.55;margin-top:5px}
+@media(max-width:600px){.work-links{display:grid;gap:4px;margin-bottom:30px}.work-links a{padding:10px 0}}

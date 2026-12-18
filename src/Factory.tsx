@@ -55,7 +55,7 @@ export default function Factory() {
     ['Overtime', focus.overtime / focus.units],
   ] as const
   return (
-    <section className="factory" aria-label="Manufacturing case study">
+    <section id="production" className="factory" aria-label="Manufacturing case study">
       <div className="case-copy">
         <small>Manufacturing case study</small>
         <h3>What drives the cost of each unit?</h3>

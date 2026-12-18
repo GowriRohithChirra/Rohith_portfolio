@@ -86,7 +86,7 @@ function Header() {
   return (
     <>
       <a className="skip" href="#about">
-        Skip to About Me
+        Skip to About
       </a>
       <header
         onKeyDown={(event) => {
@@ -98,7 +98,7 @@ function Header() {
             <Brand />
           </div>
           <nav id="navigation" className={open ? 'open' : ''}>
-            {links.slice(0, -1).map(({ id, label }) => (
+            {sections.slice(0, -1).map(({ id, label }) => (
               <a
                 key={id}
                 href={'#' + id}
@@ -239,7 +239,7 @@ function Hero() {
         </motion.div>
         <div className="orbit-anchor" aria-hidden="true" />
         <div className="hero-foot">
-          <a href="#tools">
+          <a href="#about">
             <ArrowDown size={16} />
             Scroll to explore
           </a>
@@ -263,35 +263,38 @@ function App() {
       <Header />
       <main>
         <Hero />
-        <Marquee />
         <section className="detail" id="about">
           <div className="wrap story">
             <div>
-              <h2>About Me</h2>
+              <h2>About</h2>
               <p className="intro">{about.summary}</p>
             </div>
             <div className="essay">
               <p>{about.story}</p>
-              <p>{about.current}</p>
               <h3>How I Work</h3>
               <p>{about.approach}</p>
             </div>
           </div>
         </section>
-        <section className="detail" id="expertise">
+        <section className="detail" id="impact">
           <div className="wrap">
-            <h2>What I Do</h2>
-            <Focus />
+            <h2>Business results</h2>
+            <Impact />
           </div>
         </section>
         <section className="detail" id="projects">
           <div className="wrap">
-            <h2>Projects</h2>
+            <h2>Selected projects</h2>
+            <div className="work-links" role="group" aria-label="Jump to a project">
+              <a href="#production">01 &nbsp; Production costs</a>
+              <a href="#inventory">02 &nbsp; Inventory</a>
+              <a href="#quality">03 &nbsp; Quality management</a>
+            </div>
             <Factory />
             <div className="focus-grid">
-              <article>
+              <article id="inventory">
                 <Boxes size={32} aria-hidden="true" />
-                <h3>Floor Stock Inventory Data Platform</h3>
+                <h3>Floor stock inventory</h3>
                 <p>
                   I built a Power Apps interface for teams to check parts in
                   and out. The system validates quantities, prevents duplicate
@@ -323,9 +326,9 @@ function App() {
                   ))}
                 </div>
               </article>
-              <article>
+              <article id="quality">
                 <ClipboardCheck size={32} aria-hidden="true" />
-                <h3>Manufacturing Quality & Corrective Actions</h3>
+                <h3>Quality &amp; corrective actions</h3>
                 <p>
                   I built a Power Apps Code App for manufacturing sites worldwide
                   to report quality events and track corrective and preventive actions
@@ -356,19 +359,19 @@ function App() {
             </div>
           </div>
         </section>
-        <section className="detail" id="impact">
-          <div className="wrap">
-            <h2>Professional Impact</h2>
-            <Impact />
-          </div>
-        </section>
         <section className="detail" id="experience">
           <div className="wrap career">
-            <h2>Professional Experience</h2>
+            <h2>Experience</h2>
             <Timeline />
           </div>
         </section>
-
+        <section className="detail" id="expertise">
+          <div className="wrap">
+            <h2>Expertise</h2>
+            <Focus />
+          </div>
+        </section>
+        <Marquee />
         <section className="detail" id="skills">
           <div className="wrap">
             <h2>Technical Skills</h2>
@@ -389,10 +392,10 @@ function App() {
               <span>.</span>
             </h2>
             <p className="invitation">
-              I welcome conversations about business intelligence, analytics and
-              how technology can improve the way teams work.
+              I’m open to data analytics, business intelligence and Power Platform roles across the United States.
             </p>
             <div className="flex gap-6 flex-wrap">
+              <a href={profile.resumeUrl} download>Download résumé ↓</a>
               {socials.map((name) =>
                 profile[name] ? (
                   <a key={name} href={profile[name]}>

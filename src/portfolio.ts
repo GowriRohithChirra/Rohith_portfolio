@@ -25,10 +25,10 @@ export const profile = {
 }
 export const sections = [
   ['about', 'About'],
-  ['expertise', 'Expertise'],
+  ['impact', 'Results'],
   ['projects', 'Projects'],
-  ['impact', 'Impact'],
   ['experience', 'Experience'],
+  ['expertise', 'Expertise'],
   ['skills', 'Skills'],
   ['education', 'Education'],
   ['certifications', 'Certifications'],
@@ -36,23 +36,16 @@ export const sections = [
 ].map(([id, label]) => ({ id, label }))
 
 export const results = [
-  [3, '+', 'Years of professional experience'],
-  [60, '%', 'Reduction in manual reporting effort'],
-  [50, '%', 'Improvement in data accuracy'],
-  [40, '%', 'Improvement in operational visibility'],
-  [33, '%', 'Improvement in operational efficiency'],
-  [27, '%', 'Reduction in quality defects'],
+  [60, '%', 'Less manual reporting work'],
+  [52, '%', 'Fewer reporting discrepancies'],
+  [33, '%', 'Higher operational efficiency'],
+  [27, '%', 'Fewer quality defects'],
 ] as const
 
 export const about = {
-  summary:
-    'I translate business needs into reliable reports, applications and workflows that help teams make decisions.',
-  story:
-    'In my current role as a Quality & Data Analyst at Hyve Solutions, I use Power BI and Power Platform to help teams track performance and investigate changes. I start with the decision a team needs to make, then identify the information they need to make it.',
-  current:
-    'Today, I connect data from different systems and build dashboards that help teams see what changed and where to act. I also develop enterprise applications that capture information at the source and automate repeated tasks, so teams spend less time preparing reports and more time improving operations.',
-  approach:
-    'I work with business users to define what success looks like, agree on how to measure it and identify where work slows down. I design reports and applications around those requirements, using shared data and consistent definitions so the solution can grow across teams without duplicating work.',
+  summary: 'I’m a Quality & Data Analyst at Hyve Solutions with 3+ years in analytics and business systems.',
+  story: 'I work with manufacturing, quality and engineering teams to investigate production delays, inventory discrepancies and unexpected costs.',
+  approach: 'I start with a question the team needs to answer. Then I check the source data, agree on the measures and build a dashboard or workflow people can use during a shift.',
 }
 export const roles = [
   {
