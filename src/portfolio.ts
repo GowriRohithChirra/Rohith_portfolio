@@ -9,7 +9,7 @@ export const profile = {
     'Intelligent Automation',
     'AI-Assisted Development',
   ],
-  bio: 'I build Power BI dashboards and automate manufacturing reports. At Hyve Solutions, I cut manual reporting effort by 60%.',
+  bio: 'I help business teams understand what drives costs, find bottlenecks, and decide where to improve. I also automate routine work so teams can act faster.',
   areas: [
     'Business Intelligence',
     'Data Engineering',
